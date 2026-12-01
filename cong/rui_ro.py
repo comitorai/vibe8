@@ -15,7 +15,7 @@ from . import ten
 
 # Hai mức (Alex 1a, 06/11): Cao là chạm bảo mật hay tiền, cần người duyệt; còn lại là Thường, cần phiếu phản bác.
 THUONG, CAO = "thuong", "cao"
-# Luật cỡ PR «một việc = một PR» (Alex 1a, 22/11): quá NGUONG_NEN chỉ cảnh báo; quá NGUONG_CHAN thì chặn trừ khi có lý do.
+# Cỡ cả PR (Alex 1a, 22/11; từ 01/12 một lô việc = một PR): quá NGUONG_NEN chỉ cảnh báo; quá NGUONG_CHAN thì chặn trừ khi có lý do.
 NGUONG_NEN, NGUONG_CHAN = 400, 1500
 
 _THU_TU = {THUONG: 0, CAO: 1}

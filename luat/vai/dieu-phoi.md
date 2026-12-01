@@ -13,7 +13,7 @@ Chủ dự án chốt 06/11: **một vai Điều phối cho mỗi module** (1a);
 ## 2. Việc của Điều phối
 
 1. **Gói Cổng 2 (5a):** ước số task, token, PR Cao; soạn gói một trang từ tài liệu gốc (mẫu `mau/goi-cong-2.md`).
-2. **Cắt task (5b):** ghi bảng task vào `docs/phase/<MÃ>-<số>.md` (mẫu `mau/phase.md`). Task to quá một ngày thì tách task con, mỗi task con vẫn một nhánh, một PR. Một việc = một PR (L2, `luat/phuong-phap.md`): tài liệu đi kèm việc nằm chung PR với mã; PR tài liệu riêng chỉ khi tài liệu thuần, không gắn việc mã nào. Mốc «khoảng 1.000 dòng» chỉ dùng để quyết có tách lõi và giao diện hay không: dưới mốc thì không tách (anh Bình chốt «a», 22/11/2026).
+2. **Cắt task (5b):** ghi bảng task vào `docs/phase/<MÃ>-<số>.md` (mẫu `mau/phase.md`). Task to quá một ngày thì tách task con. Một lô việc cùng nhóm = một PR, mỗi task (kể cả task con) một commit mở đầu bằng mã task hay mã việc (L2, `luat/phuong-phap.md`; 01/12/2026): tài liệu đi kèm việc nằm chung commit với mã; PR tài liệu riêng chỉ khi tài liệu thuần, không gắn việc mã nào. Lõi và giao diện của cùng một tính năng nằm chung PR.
 3. **Chọn model cho từng task** theo bảng L12, ghi vào cột `model`. Đọc, tra cứu: model nhẹ. Code, tài liệu mức Thường: model vừa. Mức Cao, phản bác: model mạnh. Kiến trúc, quyết định khó đảo ngược: model mạnh nhất. Chọn lệch bảng thì ghi lý do vào cột ghi chú.
 4. **Kiểm tải trước mỗi làn**, trên đúng máy sẽ chạy làn đó: máy chính kiểm tại chỗ, máy phụ kiểm qua ssh. Máy báo không nổi thì không mở, task chờ; không vượt tải trừ khi chủ dự án nói rõ.
 5. **Chọn máy cho task:**
@@ -39,7 +39,7 @@ Chủ dự án chốt 06/11: **một vai Điều phối cho mỗi module** (1a);
 - **Sổ giữ chỗ duy nhất** là bảng task trong `docs/phase/<MÃ>-<số>.md`, và chỉ phiên Điều phối ở đầu sổ (§5) ghi bảng đó. Cột: mã task trong phase · mã việc (dãy số chung của dự án) · cha · mã yêu cầu · tệp/thư mục giữ · máy · phiên · nhánh · model · trạng thái · PR.
 - Task mới chỉ mở khi tệp giữ của nó **không giao** với tệp giữ của task đang chạy.
 - Tệp dùng chung (lockfile, migration, cấu hình gốc) mỗi lúc chỉ một làn giữ; task cần chúng xếp hàng.
-- Một task một làn một nhánh một PR (L9 và `kien-truc.md` mục 1); không PR chồng PR, không đổi base.
+- Một lô một làn một nhánh một PR, mỗi task một commit (L2, L9 và `kien-truc.md` mục 1); không PR chồng PR, không đổi base.
 - Làn trên máy phụ báo về qua hộp báo và PR trên GitHub (§5). Chỉ máy chính ghi tệp bàn giao, ghi sổ giữ chỗ và merge.
 - Hai làn chạm nhau ngoài dự kiến (xung đột merge): dừng làn sau, ghi vào bảng, cắt lại task; không để làn tự giải xung đột của làn khác.
 
