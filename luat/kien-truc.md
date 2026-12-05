@@ -41,7 +41,7 @@ Giữa các cổng, các vai AI tự đi; vai viết không bao giờ tự duy�
 | Luồng việc (mã, vd `ABC-7`) | mục tiêu dài hơi của một module, qua nhiều phase; mã giữ suốt luồng | trả lời được «xong luồng thì module có gì mới» | chủ dự án mở, AI đề xuất đóng |
 | Phase | một mốc kiểm được bằng máy hay demo, ≤ 2 tuần lịch; không cấp mã mới | có một câu «xong khi…» và một buổi nghiệm thu | Cổng 2 mở, Cổng 3 đóng |
 | Task | một làn, một nhánh, một PR (L9), ≤ 1 ngày; việc cần nhiều PR thì tách task con | có 3–5 dòng tiêu chí nghiệm thu | Điều phối mở trong phase đã duyệt |
-| PR | đơn vị cổng kiểm, một việc = một PR (L2): 400 dòng là mức nên, quá 1.500 dòng chặn trừ khi có `ly-do-co:` hay `ngoai-le-co:`; mức Thường không tính dòng test, mức Cao tính đủ; tài liệu đi chung PR code | `cong-cuoi` đọc được | AI mở; máy hay người cho merge theo mức |
+| PR | đơn vị cổng kiểm; **một PR = một kết quả trọn vẹn = một ticket** (L2, QT-PR 05/12/2026); commit là đơn vị người đọc, ≤ ~200 dòng (không tính test, lockfile, migration sinh tự động, snapshot); PR không trần cứng, trên ~1.000 dòng ghi `ly-do-co:`; tiêu đề lời thường ≤ 72 ký tự; tài liệu đi chung PR code | `cong-cuoi` đọc được; thân có `Fixes <MÃ>-123`, 4 mục cho người đọc và phần máy trong `<details>` | AI mở; máy hay người cho merge theo mức |
 | Phiên | một lần AI chạy, **không** phải đơn vị việc; một phiên làm một task | — | — |
 
 ## 2. Chặng 0 — Cuộc trò chuyện để lại dấu
@@ -110,7 +110,7 @@ Chủ dự án trả lời kiểu `1a 2b` là phase mở. **Từ đây tới C�
 
 1. *Kiểm thử viên* viết test từ tiêu chí và hợp đồng giao diện, **trước code**; test phải đỏ khi chưa có code. Tên test chứa mã yêu cầu.
 2. *Lập trình viên* viết code tới khi test qua; không sửa test cho xanh (L5).
-3. Thân PR có dòng `yeu-cau: F.1.4, YC-3` và tiêu chí nghiệm thu (`phuong-phap.md` §2).
+3. Thân PR có dòng `Fixes <MÃ>-123` và `yeu-cau: F.1.4, YC-3`, phần người đọc ≤ ~40 dòng theo 4 mục (Làm gì · Vì sao · Nhìn hoặc test thấy gì · Rủi ro và cách lùi), tiêu chí nghiệm thu; khối máy và phiếu soát đặt trong `<details>` (`phuong-phap.md` L2).
 4. Cổng vibe8 như hiện có (`phuong-phap.md` §2, §3): phiếu phản bác đúng SHA, mức do máy xếp; luật nào máy kiểm, luật nào là lời dặn xem mục 14. Mức Thường máy cho merge; mức Cao chờ người duyệt.
 
 ## 9. Cổng 3 và chặng 7 — Demo, phát hành theo bậc
